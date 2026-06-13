@@ -4,9 +4,8 @@ FastAPI Web 服务
 """
 
 import json
-from pathlib import Path
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import JSONResponse
 from fastapi.background import BackgroundTasks
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
@@ -31,16 +30,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-HTML_PATH = Path(__file__).parent / "index.html"
-
-
-# ── 页面 ──────────────────────────────────────────────────────────────────────
-
-@app.get("/", response_class=HTMLResponse)
-async def index():
-    return HTML_PATH.read_text(encoding="utf-8")
-
-
 # ── 游戏结果 ──────────────────────────────────────────────────────────────────
 
 @app.get("/api/my/{user_id}")
