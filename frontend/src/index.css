@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    @apply bg-[#08080f] text-gray-100 antialiased;
+    font-family: -apple-system, "PingFang SC", sans-serif;
+  }
+}
